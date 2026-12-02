@@ -1,0 +1,18 @@
+# Python packages needed to run the notebooks (Python 3.11 or newer).
+#
+# scikit-learn is pinned to the exact version that produced the committed results:
+# Random Forest scores can shift slightly between scikit-learn versions, so this pin
+# is what makes the classification numbers reproduce exactly.
+# The other packages only need a minimum version; the committed outputs were produced
+# with pandas 3.0, NumPy 2.5, matplotlib 3.11, seaborn 0.13, SciPy 1.18 and statsmodels 0.15.
+
+scikit-learn==1.9.1
+
+pandas>=2.2
+numpy>=1.26
+matplotlib>=3.9
+seaborn>=0.13
+scipy>=1.11
+statsmodels>=0.14.2
+notebook>=7.0
+ipykernel>=6.0

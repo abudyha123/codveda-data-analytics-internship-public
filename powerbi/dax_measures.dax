@@ -1,0 +1,72 @@
+// =====================================================================
+// Telecom Customer Churn Dashboard: DAX measures of the Customers table
+//
+// The DEFINE block holds all 12 measures; run in DAX query view, the
+// EVALUATE query at the end returns the headline values with no filters.
+// =====================================================================
+
+DEFINE
+    // ---- Customer counts ----
+    MEASURE Customers[Total Customers] =
+        COUNTROWS ( Customers )
+
+    MEASURE Customers[Churned Customers] =
+        CALCULATE ( COUNTROWS ( Customers ), Customers[Churn Status] = "Churned" )
+
+    MEASURE Customers[Retained Customers] =
+        [Total Customers] - [Churned Customers]
+
+    // ---- Rates ----
+    MEASURE Customers[Churn Rate] =
+        DIVIDE ( [Churned Customers], [Total Customers] )
+
+    MEASURE Customers[Retention Rate] =
+        1 - [Churn Rate]
+
+    // Company-wide churn rate that ignores all filters and slicers (reference value)
+    MEASURE Customers[Overall Churn Rate] =
+        CALCULATE ( [Churn Rate], REMOVEFILTERS ( Customers ) )
+
+    // Positive = this group churns more than the company average
+    MEASURE Customers[Churn Rate vs Overall] =
+        [Churn Rate] - [Overall Churn Rate]
+
+    // ---- Service and billing ----
+    MEASURE Customers[Avg Service Calls] =
+        AVERAGE ( Customers[Customer Service Calls] )
+
+    MEASURE Customers[Total Charges] =
+        SUM ( Customers[Total Charge] )
+
+    MEASURE Customers[Charges from Churned] =
+        CALCULATE ( [Total Charges], Customers[Churn Status] = "Churned" )
+
+    MEASURE Customers[Share of Charges from Churned] =
+        DIVIDE ( [Charges from Churned], [Total Charges] )
+
+    MEASURE Customers[Avg Charge per Customer] =
+        DIVIDE ( [Total Charges], [Total Customers] )
+
+// Check query: headline values with no filters applied
+EVALUATE
+    SUMMARIZECOLUMNS (
+        "Total Customers", [Total Customers],
+        "Churned Customers", [Churned Customers],
+        "Churn Rate", [Churn Rate],
+        "Avg Service Calls", [Avg Service Calls],
+        "Total Charges", [Total Charges],
+        "Share of Charges from Churned", [Share of Charges from Churned]
+    )
+
+// Result: 3333 | 483 | 0.1449 | 1.5629 | 198146.03 | 0.1593
+
+// ---------------------------------------------------------------------
+// Number formats used in the report:
+//   Churn Rate, Retention Rate, Overall Churn Rate,
+//   Share of Charges from Churned ............ Percentage, 1 decimal
+//   Churn Rate vs Overall .................... Percentage, 1 decimal
+//   Total Charges, Charges from Churned ...... Currency ($), 0 decimals
+//   Avg Charge per Customer .................. Currency ($), 2 decimals
+//   Avg Service Calls ........................ Decimal number, 2 decimals
+//   Total / Churned / Retained Customers ..... Whole number, thousands separator
+// ---------------------------------------------------------------------
