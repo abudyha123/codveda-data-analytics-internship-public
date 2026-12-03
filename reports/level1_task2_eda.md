@@ -1,4 +1,4 @@
-# Level 1 · Task 2: Exploratory Data Analysis (Telecom Churn)
+# Level 1 · Task 2: Exploratory Data Analysis of Telecom Customer Churn
 
 **Notebook:** [`notebooks/level1_task2_eda.ipynb`](../notebooks/level1_task2_eda.ipynb) · **Charts:** `visualizations/level1_task2_eda/`
 
@@ -47,7 +47,7 @@ A telecom company loses revenue with every customer who leaves. Before investing
 - **Review the international plan's pricing** for light users (paying for little use) and heavy users (who may find cheaper rates elsewhere).
 - **Protect high-bill customers** with loyalty discounts or bundled minutes, and test the offers with a control group.
 
-## Implications for the model (Level 3)
+## Implications for the Level 3 model
 Drop the charge columns, `Area code` and `State`. Add **Total charge** and a **4+ service calls** flag. Expect tree-based models to outperform linear ones, and evaluate with F1, precision and recall.
 
 ## Limitations

@@ -1,4 +1,4 @@
-# Level 3 · Task 1: Predictive Modeling (Customer Churn Classification)
+# Level 3 · Task 1: Predictive Modeling of Customer Churn
 
 **Notebook:** [`notebooks/level3_task1_classification.ipynb`](../notebooks/level3_task1_classification.ipynb) · **Charts:** `visualizations/level3_task1_classification/` · **Locked model:** `models/`
 
@@ -25,22 +25,23 @@ A retention team can only contact a limited number of customers. A **missed chur
 4. **Threshold:** thresholds 0.05 to 0.95 in steps of 0.05, scored on out-of-fold predictions. The highest F1 wins, and a tie goes to the threshold closest to the default 0.50.
 5. **Lock:** the fitted model is saved to `models/churn_final_model.joblib`, and the decisions go to `models/churn_model_lock.json` (model, settings, threshold, feature list, the development file's checksum and the cross-validated scores). A code check stops the notebook if the holdout has been loaded before this point. The final evaluation reads only these two files and the holdout, and nothing is changed after it.
 
-## Development history (for transparency)
-This workflow replaced a less strict process, which is documented here rather than hidden:
+## Development history
+This workflow replaced a less strict process:
 - The project's first data profile read the 20% file's size, missing values and churn rate (14.24%).
 - The notebook was run several times during development, so its holdout results were visible.
 - After those results had been seen, the threshold search range was widened from 0.20–0.50 to 0.05–0.95, because the best threshold sat at the edge of the narrower range. The selected threshold did not change (0.50).
 
-The selected model and threshold did not change, and the rebuilt workflow (stated rules, the lock, then the final holdout evaluation) reproduces exactly the same results, so no reported number changed. Because holdout results had been seen, the final evaluation is not fully independent.
+The rebuilt workflow, with stated rules, the lock and then the final holdout evaluation, selects the same model and threshold and reproduces exactly the same results, so no reported number changed. Because holdout results had been seen, the final evaluation is not fully independent.
 
-## Preprocessing (decided from the 80% EDA)
+## Preprocessing
+Every preprocessing choice comes from the EDA on the 80% file.
 - Yes/No plans → 1/0.
 - **Engineered:** `Total charge` (sum of the four charges) and `Many service calls` (4+ calls).
 - **Dropped:** the four charge columns (duplicates of minutes), `Area code` (no relationship), `State` (51 small groups).
 - `StandardScaler` inside a scikit-learn `Pipeline`, so scaling is learned on each training fold only (no leakage).
 - Result: 15 features.
 
-## Model comparison (5-fold cross-validation on the 80% file)
+## Model comparison with 5-fold cross-validation
 
 | Model | Tuned settings | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---|---|---|---|---|---|
@@ -53,7 +54,7 @@ Grid search tried 8, 40 and 16 combinations respectively. Tuning raised F1 from 
 
 **Locked:** Random Forest (200 trees, maximum depth 10, minimum leaf size 1, balanced class weights), threshold 0.50.
 
-## Final holdout results (667 customers)
+## Final holdout results on 667 customers
 
 | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---|---|---|---|
@@ -69,9 +70,9 @@ The whole notebook was re-run on an older library stack (Python 3.11, pandas 2.2
 
 These numbers are not in the committed notebook outputs. To reproduce them, re-run the notebook in an environment with `scikit-learn==1.5.2`.
 
-What this shows: the conclusion is stable (tuned tree models reach F1 of about 0.91 in cross-validation and 0.93 on the holdout, catching 83 of 95 churners), but the choice between the two tree models rests on a small margin. scikit-learn is therefore pinned to 1.9.1 in `requirements.txt`, which reproduces every number in this report exactly (verified in a separate environment with Python 3.11, pandas 2.2 and NumPy 1.26).
+The conclusion is stable: tuned tree models reach an F1 of about 0.91 in cross-validation and 0.93 on the holdout, catching 83 of 95 churners. The choice between the two tree models, however, rests on a small margin. scikit-learn is therefore pinned to 1.9.1 in `requirements.txt`, which reproduces every number in this report exactly (verified in a separate environment with Python 3.11, pandas 2.2 and NumPy 1.26).
 
-## Interpretation (80% file)
+## Interpretation on the 80% file
 - **Most important features:** Total charge (0.241), International plan (0.129), Total day minutes (0.127), Many service calls (0.096).
 - **Readable rules** from a 3-level tree (development data): customers with a bill above $74.06 and no voice mail plan churned 100% (150 customers), and customers with a bill up to $56.71 and 4+ service calls churned 100% (94 customers).
 - The 57 churners the model misses in cross-validation have a median churn score of only 0.11: they look like loyal customers, so catching them needs new data, not a lower threshold.

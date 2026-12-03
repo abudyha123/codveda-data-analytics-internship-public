@@ -6,7 +6,7 @@
 Turn raw CSV files into analysis-ready datasets: load them with pandas, identify and handle missing values, remove duplicates and standardize inconsistent formats. Every decision is documented so the result can be trusted and reproduced.
 
 ## Why it matters
-Dirty data produces charts that look right and are wrong. A country stored as `"USA"` and `"USA "` becomes two bars, and a post stored twice doubles its engagement. Cleaning is the step that makes every later analysis trustworthy.
+Dirty data produces charts that look right but are wrong. A country stored as `"USA"` and `"USA "` becomes two bars, and a post stored twice doubles its engagement. Cleaning is the step that makes every later analysis trustworthy.
 
 ## Data
 Codveda describes this task as cleaning a raw dataset that contains **missing values, duplicates and inconsistent formats**. No provided file has all three: the social media file has duplicates and inconsistent formats but no missing values, and the stock price file is the only one with real missing values. Both were therefore cleaned in this task. No errors were added artificially.

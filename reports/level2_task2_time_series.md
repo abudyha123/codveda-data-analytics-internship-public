@@ -1,4 +1,4 @@
-# Level 2 · Task 2: Time Series Analysis (Apple Stock, 2014–2017)
+# Level 2 · Task 2: Time Series Analysis of Apple Stock, 2014–2017
 
 **Notebook:** [`notebooks/level2_task2_time_series.ipynb`](../notebooks/level2_task2_time_series.ipynb) · **Charts:** `visualizations/level2_task2_time_series/`
 
@@ -25,7 +25,7 @@ The input is the price file already cleaned in Level 1 · Task 1, Part B (497,44
 3. Price and drawdown chart, plus calendar-year returns.
 4. Moving averages: a 20-day average for smoothing and 50- and 200-day averages for trend, including crossover dates and their lag.
 5. Decomposition of **monthly average prices** with a **multiplicative** model and a 12-month period. Multiplicative was chosen because swings grew with the price ($4.04 → $6.40 monthly standard deviation from 2014 to 2017) while percentage swings stayed flat (4.49% → 4.60%).
-6. Seasonal strength score, plus a daily (252-day period) robustness check, plus rolling volatility.
+6. A seasonal strength score with a daily robustness check over a 252-day period, and rolling volatility.
 
 ## Results
 

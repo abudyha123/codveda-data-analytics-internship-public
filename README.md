@@ -6,14 +6,14 @@ Work completed during a one-month **Data Analytics Internship at Codveda Technol
 
 ---
 
-## Featured Portfolio Project
+## Featured portfolio project
 
-The churn work from this internship (Level 1 EDA and Level 3 classification and dashboard) was developed further into a standalone, end-to-end portfolio case study: churn drivers, a locked risk score, a capacity-limited retention plan, DuckDB SQL checks and a five-page Power BI dashboard.
+The churn work from the Level 1 EDA and the Level 3 classification and dashboard tasks was developed further into a separate portfolio case study. It covers churn drivers, a locked risk score, a capacity-limited retention plan, DuckDB SQL checks and a five-page Power BI dashboard.
 
 - **Website:** https://abudyha123.github.io/telecom-churn-retention-analysis-public/
 - **GitHub:** https://github.com/abudyha123/telecom-churn-retention-analysis-public
 
-The flagship backtest uses only the 2,666 development customers (14.6% churn) and keeps the 667 holdout customers for the locked model's final evaluation. This repository's Power BI dashboard describes all 3,333 customers (14.5% churn), so some descriptive figures differ between the two projects by design.
+The case study's backtest uses only the 2,666 development customers (14.6% churn) and keeps the 667 holdout customers for the locked model's final evaluation. The Power BI dashboard in this repository describes all 3,333 customers (14.5% churn), so some figures differ between the two projects by design.
 
 ---
 
@@ -90,4 +90,4 @@ The dashboard was built in Power BI Desktop from `data/processed/churn_dashboard
 
 ## How this work was produced
 
-The tasks were completed with AI-assisted development tools, mainly Claude (Anthropic) for code, analysis and documentation. Abudy Hamawy set the direction, made the portfolio and presentation decisions, reviewed the outputs, gave feedback and checked the user-facing experience.
+The tasks were completed with AI assistance from Anthropic's Claude for code, analysis and documentation. Abudy Hamawy set the direction, made the portfolio and presentation decisions, reviewed the outputs, gave feedback and checked the user-facing experience.
