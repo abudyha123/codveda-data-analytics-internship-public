@@ -1,7 +1,7 @@
 # Data
 
 ## `raw/`: original files (never modified)
-These are the datasets provided by Codveda for the internship, kept exactly as received.
+These are the datasets provided by Codveda for the internship, kept exactly as received. They are included so the work can be reproduced. This repository grants no license for them, so check the original sources' terms before reusing them.
 
 | File | Rows × columns | Notes |
 |---|---|---|
