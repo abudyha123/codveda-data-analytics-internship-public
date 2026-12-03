@@ -13,18 +13,20 @@ The churn work from this internship (Level 1 EDA and Level 3 classification and 
 - **Website:** https://abudyha123.github.io/telecom-churn-retention-analysis-public/
 - **GitHub:** https://github.com/abudyha123/telecom-churn-retention-analysis-public
 
+The flagship backtest uses only the 2,666 development customers (14.6% churn) and keeps the 667 holdout customers for the locked model's final evaluation. This repository's Power BI dashboard describes all 3,333 customers (14.5% churn), so some descriptive figures differ between the two projects by design.
+
 ---
 
 ## Deliverables
 
 | Level | Task | Report | Notebook | Headline result |
 |---|---|---|---|---|
-| 1 · Basic | Data Cleaning and Preprocessing | [report](reports/level1_task1_data_cleaning.md) | [notebook](notebooks/level1_task1_data_cleaning.ipynb) | Posts 732 → 709 (23 duplicates removed), 115 country spellings → 32 countries; prices 497,472 → 497,449 rows (11 with missing prices, 12 breaking price logic) |
-| 1 · Basic | Exploratory Data Analysis | [report](reports/level1_task2_eda.md) | [notebook](notebooks/level1_task2_eda.ipynb) | 14.6% churn; churn rises from 10–14% at 0–3 service calls to 48.1% at the 4th call |
-| 2 · Intermediate | Regression Analysis | [report](reports/level2_task1_regression.md) | [notebook](notebooks/level2_task1_regression.ipynb) | Simple regression on LSTAT: test R² 0.543, MSE 33.52; each extra point of LSTAT ≈ $967 lower median home value |
-| 2 · Intermediate | Time Series Analysis | [report](reports/level2_task2_time_series.md) | [notebook](notebooks/level2_task2_time_series.ipynb) | AAPL 2014–2017: +114.2% with a 32.1% drawdown; multiplicative decomposition shows weak seasonality (strength 0.22) |
-| 3 · Advanced | Predictive Modeling (Classification) | [report](reports/level3_task1_classification.md) | [notebook](notebooks/level3_task1_classification.ipynb) | Random Forest, tuned with grid search and locked before evaluation: holdout F1 0.933, precision 1.000, recall 0.874 (83 of 95 churners caught, no false alarms) |
-| 3 · Advanced | Power BI Dashboard | [report](reports/level3_task2_powerbi_dashboard.md) | [data prep](notebooks/level3_task2_powerbi_data_prep.ipynb) | Two pages, 5 KPIs, 12 DAX measures and 4 synced slicers ([PDF](powerbi/churn_dashboard.pdf), [screenshots](powerbi/screenshots/)); every value checked against Python |
+| 1 · Basic | Data Cleaning and Preprocessing | [report](reports/level1_task1_data_cleaning.md) | [notebook](notebooks/level1_task1_data_cleaning.ipynb) | Posts 732 → 709 (23 duplicates removed), 115 country spellings → 32 countries. Prices 497,472 → 497,449 rows (11 with missing prices, 12 breaking price logic) |
+| 1 · Basic | Exploratory Data Analysis | [report](reports/level1_task2_eda.md) | [notebook](notebooks/level1_task2_eda.ipynb) | 14.6% churn, rising from 10–14% at 0–3 service calls to 48.1% at the 4th call |
+| 2 · Intermediate | Regression Analysis | [report](reports/level2_task1_regression.md) | [notebook](notebooks/level2_task1_regression.ipynb) | Simple regression on LSTAT: test R² 0.543 and MSE 33.52. Each extra point of LSTAT ≈ $967 lower median home value |
+| 2 · Intermediate | Time Series Analysis | [report](reports/level2_task2_time_series.md) | [notebook](notebooks/level2_task2_time_series.ipynb) | AAPL 2014–2017: +114.2% with a 32.1% drawdown, and multiplicative decomposition shows weak seasonality (strength 0.22) |
+| 3 · Advanced | Predictive Modeling (Classification) | [report](reports/level3_task1_classification.md) | [notebook](notebooks/level3_task1_classification.ipynb) | Random Forest, tuned with grid search and locked before the final evaluation: holdout F1 0.933, precision 1.000, recall 0.874 (83 of 95 churners caught, no false alarms) |
+| 3 · Advanced | Power BI Dashboard | [report](reports/level3_task2_powerbi_dashboard.md) | [data prep](notebooks/level3_task2_powerbi_data_prep.ipynb) | Two pages, 5 KPIs, 12 DAX measures and 4 synced slicers ([PDF](powerbi/churn_dashboard.pdf), [screenshots](powerbi/screenshots/)), with every value checked against Python |
 
 Each report covers the objective, data, method, results, insights, recommendations and limitations of its task.
 
@@ -78,10 +80,14 @@ jupyter notebook notebooks/
 
 Run the notebooks in level order. The time series notebook reads the price file cleaned in Level 1 · Task 1, and the Power BI data preparation runs only after the classification notebook has locked the churn model in `models/`. With the pinned package versions, the notebooks reproduce every committed output exactly.
 
-The dashboard was built in Power BI Desktop from `data/processed/churn_dashboard_data.csv`. This repository holds it as a two-page PDF (`powerbi/churn_dashboard.pdf`) and screenshots, together with the Power Query script, the DAX measures and the theme used to build it; the `.pbix` file is not part of this public copy. To rebuild the dashboard, import the CSV with `powerbi/power_query_customers.m` (set its `FilePath` step to your copy of the repository) and add the measures from `powerbi/dax_measures.dax`.
+The dashboard was built in Power BI Desktop from `data/processed/churn_dashboard_data.csv`. This repository holds it as a two-page PDF (`powerbi/churn_dashboard.pdf`) and screenshots, together with the Power Query script, the DAX measures and the theme used to build it. The native `.pbix` file is not part of this public copy and is kept with the internship submission files. To rebuild the dashboard, import the CSV with `powerbi/power_query_customers.m` (set its `FilePath` step to your copy of the repository) and add the measures from `powerbi/dax_measures.dax`.
 
 ## Method notes
 
 - **Raw data is never edited.** Every change is made in code and documented with its reason.
-- **A real final holdout.** The 20% churn file plays no part in model development: every decision is made on the 80% file with cross-validation and locked in `models/` before the holdout is evaluated, once.
+- **A final holdout evaluation.** In the final workflow, every decision is made on the 80% file with cross-validation and locked in `models/` before the 20% file is evaluated. Holdout results were visible in earlier development runs, and the threshold search range was widened afterwards, while the selected threshold stayed at 0.50. The holdout result is therefore a final check rather than a fully independent test, and the [classification report](reports/level3_task1_classification.md) documents this history.
 - **Ethics are part of the analysis.** The housing dataset's `B` column, derived from the share of Black residents, was excluded and the reason documented.
+
+## How this work was produced
+
+The tasks were completed with AI-assisted development tools, mainly Claude (Anthropic) for code, analysis and documentation. Abudy Hamawy set the direction, made the portfolio and presentation decisions, reviewed the outputs, gave feedback and checked the user-facing experience.
